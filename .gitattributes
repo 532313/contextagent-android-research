@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+*.csv text eol=lf
+*.jar binary
+*.png binary

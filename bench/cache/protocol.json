@@ -1,0 +1,69 @@
+{
+  "version": "same-image-local-vision-cache-v2",
+  "frozen_at": "2026-11-08T19:05:30.626483+00:00",
+  "app_version": "0.24",
+  "cases": [
+    {
+      "id": "vegetables",
+      "image": "data/tools/test_img.png",
+      "image_sha256": "a2b69861c282627d952c761e9dbb1134dc812de8800db0186deecd79afdd645a",
+      "text": "The user asks you to identify the vegetables visible in the selected image.",
+      "followup": "The user asks how the vegetables are arranged or packaged in the selected image. Use only visible evidence.",
+      "offset": 0,
+      "order": [
+        "eager",
+        "cached_eager"
+      ]
+    },
+    {
+      "id": "two-players",
+      "image": "data/vision_examples/1.jpg",
+      "image_sha256": "95d292cbe8e7151b277f8c04f670a1bd28bbb36882ed5ac0a486b6e5f6e67a0b",
+      "text": "The user asks you to describe what the people visible in the selected image are doing. Use only visible evidence without guessing names or causes.",
+      "followup": "The user asks what the player on the right is doing in the selected image. Describe only visible action without guessing identity.",
+      "offset": 1,
+      "order": [
+        "cached_eager",
+        "eager"
+      ]
+    },
+    {
+      "id": "kneeling-player",
+      "image": "data/vision_examples/2.jpg",
+      "image_sha256": "0e64ce34dc2bf99fb5083859c57bcee674b8bfece62e7d8425a87f986b3c074f",
+      "text": "The user asks you to describe what the people visible in the selected image are doing. Use only visible evidence without guessing names or causes.",
+      "followup": "The user asks what the person in the selected image is wearing and how they are positioned. Describe only visible evidence.",
+      "offset": 2,
+      "order": [
+        "eager",
+        "cached_eager"
+      ]
+    }
+  ],
+  "perception_tokens": 96,
+  "tool_vision_tokens": 96,
+  "ttl_seconds": 600,
+  "max_entries": 2,
+  "one_process_per_image": true,
+  "prime_then_warm_followup_pair": true,
+  "cache_key": [
+    "exact image bytes SHA256",
+    "exact perception prompt",
+    "max output tokens",
+    "native model bundle identity",
+    "temperature0 seed42"
+  ],
+  "criteria": [
+    "Cached followup hits a completeEOS prior real initial observation",
+    "Eager/cached pair has exactly identical planning formatted-prompt SHA256",
+    "Both followup requests start with loaded text-sft; root pipeline closes after case",
+    "No tool answers cached; every planned vllm call produces real vision_tool model request with the selected image",
+    "No protocol/tool failures counted as successful speedup",
+    "Report latency, reloads and replies per exposed development image, no generalization claim"
+  ],
+  "defaults": "User and automatic default eager; reuse is manual SFT opt-in; tool-first pilot not promoted",
+  "cleanup": "Clear conversation and background must clear cache",
+  "local_visual_only": true,
+  "parent_protocol_sha256": "f1b4e1aff6775ac06ad69a5928c757822a43e776b35a3de913ce2cb888ea6583",
+  "revision_reason": "Full20-tool pilot produced Wikipedia calls on2/3 image-only cases. Optional local scope exposes only real vllm for both arms. Original user request is bound to tool execution; generated hint retained as secondary context. Failed pilot remains separate."
+}

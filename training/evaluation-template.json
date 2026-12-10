@@ -1,0 +1,13 @@
+{
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "template": "qwen",
+    "personas": "w_p",
+    "think": "w_t"
+  },
+  "prompt_policy": "Original SFT task and20 tools plus one frozen explicit-format instruction, identical for base and tuned; no examples.",
+  "system_prompt_path": "prompt/mobile_sft_canonical_v1.txt",
+  "protocol": "format-control-v1",
+  "balanced_parser_audit": true
+}

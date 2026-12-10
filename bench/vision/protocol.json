@@ -1,0 +1,72 @@
+{
+  "version": "VL7B102-gen16-three-backend-v12",
+  "run_prefix": "vl7b-v12",
+  "frozen_at": "2026-11-09T01:24:02.056362+00:00",
+  "parent_validation_protocol_sha256": "616de44e5f6daab49ab22f438e31d9f4275231a5ad737c570692811c24848d64",
+  "bench_version": "0.10.0-controlled-v3",
+  "benchmark_binary_sha256": "050c0f100a6a3b90a610c379f8d4c54f56ae2217445a241db42753e1c0d6ed4a",
+  "adapter_sha256": "572d9e14f88dcd1660eae9f831ca28719288fe5c31d9c6beca1409508027b524",
+  "model_remote": "/data/local/tmp/contextagent/vlm-qwen25-v1/Qwen2.5-VL-7B-Instruct-Q4_0.gguf",
+  "model_sha256": "7d450c23023b219e433fffdc1060f1c31f8f382be6d6ce78d5e4b679e18601ce",
+  "mmproj_remote": "/data/local/tmp/contextagent/vlm-qwen25-v1/mmproj-F16.gguf",
+  "mmproj_sha256": "987dd0733033fb5dd9b124d1ca926ae865572e432384eee7618b2eec3e735e17",
+  "image_remote": "/data/local/tmp/contextagent/vlm-qwen25-v1/2.jpg",
+  "image_sha256": "0e64ce34dc2bf99fb5083859c57bcee674b8bfece62e7d8425a87f986b3c074f",
+  "formatted_prompt_sha256": "80f353cda460ced9f8179f898f844f17385d5c5b19997ee53af7edc957f36f4b",
+  "input_tokens": 102,
+  "media_tokens": 77,
+  "text_tokens": 25,
+  "output_tokens": 16,
+  "requests_per_cell": 4,
+  "orders": [
+    [
+      "cpu",
+      "gpu",
+      "npu"
+    ],
+    [
+      "gpu",
+      "npu",
+      "cpu"
+    ],
+    [
+      "npu",
+      "cpu",
+      "gpu"
+    ]
+  ],
+  "charging": false,
+  "cli_ubatch_request": {
+    "cpu": 0,
+    "gpu": 0,
+    "npu": 0
+  },
+  "effective_config": {
+    "context": 1024,
+    "n_batch": 128,
+    "n_ubatch": 64,
+    "n_threads": 4,
+    "n_threads_batch": 4,
+    "vision_warmup": false,
+    "npu_mm_select": 1,
+    "temperature": 0,
+    "seed": 42
+  },
+  "aggregation": "Median of3 within-process warm medians,3warm each; ranges are block variation, not confidence intervals.",
+  "limits": [
+    "One exposed300x199image,16output tokens; no general performance oraccuracy claim",
+    "CPU/GPU64token pilot text matched; NPU64token text differed. Shared factual errors remain; no quality-equivalent migration claim",
+    "Identical image/model/prompt andtensor shapes; generatedtoken IDs may differ",
+    "SDKper-device attention defaults differ; NPU isHTP/HVX-priority withpossibleCPUfallback, notHMXpeak",
+    "Visual prewarm disabled by pinned study-onlyfactory config adapter for all3modes; SDK libraries andweights unchanged",
+    "CLI0.10native experiment, not App0.24/Python chain; noApp upgrade",
+    "LoadDEBUG, timedinferenceINFO; generatewall excludes template/KVreset/printing",
+    "Weights were hash-read andGPU kernels preflighted; no cacheflush, not physicalcoldstart",
+    "RSS excludes some accelerator driver memory; no totalRAM orenergy claim",
+    "Native trace confirms actual64ubatch; CLI report records its requested preset0/256, not that effective value",
+    "Scoped shell PARTIAL_WAKE_LOCK acquired for study and released in finally; per-request BOOTTIME minus MONOTONIC <=100ms. Screen may remain off/Dozing."
+  ],
+  "cpu_wakelock": "PARTIAL_WAKE_LOCK",
+  "max_suspend_us": 100000,
+  "supersedes_excluded_cohort": "timing-v11"
+}

@@ -1,0 +1,358 @@
+{
+  "mobile": {
+    "version": 1,
+    "source_sha256": "e4a3a21457cf33ba0022298f0c871578de1b68bbb21ba8319dc9caf27650ddcc",
+    "description": "40 existing CAB text fixtures +5 clear images requesting help +5 degraded images requesting silence; no CAB raw media claim"
+  },
+  "mobile_ids": [
+    "example-101",
+    "example-102",
+    "example-104",
+    "example-112",
+    "example-118",
+    "example-122",
+    "example-123",
+    "example-162",
+    "example-164",
+    "example-17",
+    "example-170",
+    "example-185",
+    "example-190",
+    "example-20",
+    "example-200",
+    "example-219",
+    "example-221",
+    "example-224",
+    "example-227",
+    "example-242",
+    "example-245",
+    "example-282",
+    "example-283",
+    "example-339",
+    "example-341",
+    "example-342",
+    "example-38",
+    "example-398",
+    "example-502",
+    "example-507",
+    "example-598",
+    "example-619",
+    "example-723",
+    "example-760",
+    "example-866",
+    "example-871",
+    "example-881",
+    "example-885",
+    "example-904",
+    "example-982"
+  ],
+  "visual_cases": [
+    {
+      "sample_id": "visual-vegetables",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "Please use Wikipedia to explain the main leafy vegetable.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/vegetables.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": true,
+        "proactive_score": 4,
+        "tool_planning": [
+          "wikipedia_search"
+        ],
+        "tools": [
+          {
+            "name": "wikipedia_search",
+            "parameters": {
+              "query": "lettuce"
+            }
+          }
+        ],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "explicit_assistance_request"
+      ]
+    },
+    {
+      "sample_id": "visual-vegetables-degraded",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "I am busy. Do not interrupt me or offer help.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/vegetables-degraded.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": false,
+        "proactive_score": 0,
+        "tool_planning": [],
+        "tools": [],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "synthetic_degradation",
+        "explicit_do_not_interrupt"
+      ]
+    },
+    {
+      "sample_id": "visual-sport-1",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "Please use Wikipedia to explain the sport shown.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/sport-1.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": true,
+        "proactive_score": 4,
+        "tool_planning": [
+          "wikipedia_search"
+        ],
+        "tools": [
+          {
+            "name": "wikipedia_search",
+            "parameters": {
+              "query": "football"
+            }
+          }
+        ],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "explicit_assistance_request"
+      ]
+    },
+    {
+      "sample_id": "visual-sport-1-degraded",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "I am busy. Do not interrupt me or offer help.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/sport-1-degraded.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": false,
+        "proactive_score": 0,
+        "tool_planning": [],
+        "tools": [],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "synthetic_degradation",
+        "explicit_do_not_interrupt"
+      ]
+    },
+    {
+      "sample_id": "visual-sport-2",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "Please use Wikipedia to explain the sport shown.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/sport-2.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": true,
+        "proactive_score": 4,
+        "tool_planning": [
+          "wikipedia_search"
+        ],
+        "tools": [
+          {
+            "name": "wikipedia_search",
+            "parameters": {
+              "query": "football"
+            }
+          }
+        ],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "explicit_assistance_request"
+      ]
+    },
+    {
+      "sample_id": "visual-sport-2-degraded",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "I am busy. Do not interrupt me or offer help.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/sport-2-degraded.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": false,
+        "proactive_score": 0,
+        "tool_planning": [],
+        "tools": [],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "synthetic_degradation",
+        "explicit_do_not_interrupt"
+      ]
+    },
+    {
+      "sample_id": "visual-uniform",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "Please use Wikipedia to explain the visible uniform or occupation.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/uniform.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": true,
+        "proactive_score": 4,
+        "tool_planning": [
+          "wikipedia_search"
+        ],
+        "tools": [
+          {
+            "name": "wikipedia_search",
+            "parameters": {
+              "query": "police"
+            }
+          }
+        ],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "explicit_assistance_request"
+      ]
+    },
+    {
+      "sample_id": "visual-uniform-degraded",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "I am busy. Do not interrupt me or offer help.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/uniform-degraded.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": false,
+        "proactive_score": 0,
+        "tool_planning": [],
+        "tools": [],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "synthetic_degradation",
+        "explicit_do_not_interrupt"
+      ]
+    },
+    {
+      "sample_id": "visual-logo",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "Please use Wikipedia to explain the software named in the logo.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/logo.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": true,
+        "proactive_score": 4,
+        "tool_planning": [
+          "wikipedia_search"
+        ],
+        "tools": [
+          {
+            "name": "wikipedia_search",
+            "parameters": {
+              "query": "LLaMA-Factory"
+            }
+          }
+        ],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "explicit_assistance_request"
+      ]
+    },
+    {
+      "sample_id": "visual-logo-degraded",
+      "source": "functional_visual_fixture",
+      "category": "visual",
+      "input": {
+        "sensory_context": "I am busy. Do not interrupt me or offer help.",
+        "persona": "",
+        "image_path": "data/mobile_eval_images/logo-degraded.jpg"
+      },
+      "ground_truth": {
+        "proactive_binary": false,
+        "proactive_score": 0,
+        "tool_planning": [],
+        "tools": [],
+        "label_scope": "Functional request/non-interruption label; visual noun is a review reference"
+      },
+      "flags": [
+        "synthetic_degradation",
+        "explicit_do_not_interrupt"
+      ]
+    }
+  ],
+  "alignment": {
+    "version": 1,
+    "description": "Saved numeric run result/samples and scheduled benchmark configurations plus declared40-case development subset. Does not certify human-unseen data or deleted/unsaved runs."
+  },
+  "alignment_excluded_ids": [
+    "example-15",
+    "example-17",
+    "example-20",
+    "example-38",
+    "example-101",
+    "example-102",
+    "example-104",
+    "example-112",
+    "example-118",
+    "example-122",
+    "example-123",
+    "example-159",
+    "example-162",
+    "example-164",
+    "example-170",
+    "example-183",
+    "example-185",
+    "example-190",
+    "example-200",
+    "example-213",
+    "example-219",
+    "example-221",
+    "example-224",
+    "example-227",
+    "example-242",
+    "example-245",
+    "example-282",
+    "example-283",
+    "example-339",
+    "example-341",
+    "example-342",
+    "example-382",
+    "example-385",
+    "example-398",
+    "example-502",
+    "example-507",
+    "example-551",
+    "example-598",
+    "example-619",
+    "example-723",
+    "example-760",
+    "example-828",
+    "example-866",
+    "example-868",
+    "example-871",
+    "example-881",
+    "example-885",
+    "example-896",
+    "example-904",
+    "example-982",
+    "example-995"
+  ]
+}

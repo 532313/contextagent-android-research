@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "only_warmup_changed": true,
+  "adapter_sha256": "572d9e14f88dcd1660eae9f831ca28719288fe5c31d9c6beca1409508027b524",
+  "target_lib_sha256": "ccf32e264cdccc6378d5e4e005f4aedae39eb3e9a198550c5f7f3a4583bcaa4d"
+}

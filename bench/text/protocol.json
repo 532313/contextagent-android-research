@@ -1,0 +1,61 @@
+{
+  "version": "text622-gen32-v2",
+  "frozen_at": "2026-11-08T17:53:24.459759+00:00",
+  "apk_sha256": "e2389044eb37acc6df362d26d1ac2cf20fb083fb921f8fc6bbe0ab6ebe462750",
+  "apk_version": "0.20",
+  "model": "canonical Qwen2.5-7B-Instruct pure Q4_0",
+  "model_sha256": "2d35b1374e4cfb8d993fb5a3e2245fbaf659c32306e0b5758ec76e218873e89d",
+  "model_phone_private_path": "files/models/text-sft/model-Q4_0.gguf",
+  "prompt_sha256": "201be2254e1437bced6248fab8d25d6e47265fcb90603af67793388927084866",
+  "input_tokens": 622,
+  "output_tokens": 32,
+  "output_stop_reason": "length",
+  "quality_claim": false,
+  "context": 2048,
+  "n_threads": 4,
+  "n_threads_batch": 4,
+  "n_batch": 128,
+  "n_ubatch": 64,
+  "layers_requested": {
+    "cpu": 0,
+    "gpu": 29,
+    "npu": 29
+  },
+  "temperature": 0,
+  "seed": 42,
+  "orders": [
+    [
+      "cpu",
+      "gpu",
+      "npu"
+    ],
+    [
+      "gpu",
+      "npu",
+      "cpu"
+    ],
+    [
+      "npu",
+      "cpu",
+      "gpu"
+    ]
+  ],
+  "requests_per_cell": 4,
+  "first_request_count": 1,
+  "warm_requests_per_cell": 3,
+  "thermal_start_max": 2,
+  "thermal_finish_cell_at": 3,
+  "thermal_cancel_at": 4,
+  "fresh_process_per_cell": true,
+  "cache_control": "No kernel or OS page-cache flush. Initial file hash check and prior GPU preflight can warm caches. First request means fresh process/wrapper, not a physically cold device.",
+  "limitations": [
+    "One known exposed prompt; fixed64-token truncated output is performance-only and never executes tools",
+    "GPU/NPU still use host CPU operations; actual offload/backend facts must be checked per cell",
+    "PSS is whole-process shared-memory attribution, not dedicated GPU/NPU memory",
+    "Battery energy counter may be unavailable; no per-backend energy claim",
+    "Existing visual QAIRT7B is NPU-specific; cannot infer its CPU/GPU timings from this text model"
+  ],
+  "app_version": "0.22",
+  "parent_protocol_sha256": "59685a06cca15807565288eeb26ffeaffe17ab618d689a78fbd6c62d93d6871f",
+  "revision_reason": "GPU native EOS62 invalidated fixed64 cell. Preservev1; choose32 for all backends before new full trials, with identical text/weights and renewed checks."
+}
